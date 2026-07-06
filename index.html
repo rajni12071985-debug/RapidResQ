@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RapidResQ — Emergency Response Platform</title>
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ====================== SVG ICON LIBRARY (inline, no network) ====================== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <symbol id="i-siren" viewBox="0 0 24 24"><path d="M6 18V12a6 6 0 0 1 12 0v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="18" width="16" height="3" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v2M4.5 6.5l1.4 1.4M19.5 6.5l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-medical" viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-4.2-3.6-6.2-4.6-10-2 1.4-2.7 3.4-2.6 5.5-1-.8-1.7-1.7-2-3.2C7.6 9.7 5 12 5 15.5 5 19.2 7.6 22 12 22Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22c-2 0-3.2-1.4-3.2-3 0-1.9 1.7-2.8 3.2-5 1.5 2.2 3.2 3.1 3.2 5 0 1.6-1.2 3-3.2 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-police" viewBox="0 0 24 24"><path d="M12 3 4.5 5.5v5.2c0 4.6 3.1 8.4 7.5 9.8 4.4-1.4 7.5-5.2 7.5-9.8V5.5L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 12 6.5 7c.3-.9 1-1.5 2-1.5h7c1 0 1.7.6 2 1.5L19 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="12" width="17" height="5.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 15h.01M17 15h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5.5 17.5V19M18.5 17.5V19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-rescue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v5.4M12 15.6V21M3 12h5.4M15.6 12H21" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-guard" viewBox="0 0 24 24"><path d="M12 3 4.5 5.5v5.2c0 4.6 3.1 8.4 7.5 9.8 4.4-1.4 7.5-5.2 7.5-9.8V5.5L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 16c.7-1.6 2-2.4 3.5-2.4s2.8.8 3.5 2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 10.5 8-6.5 8 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20v-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 21v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 14 6 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 19a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1.4-3.2 4.2-4.8 7.5-4.8s6.1 1.6 7.5 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.5 3.5h2.6l1.3 4-2 1.5a12 12 0 0 0 5.6 5.6l1.5-2 4 1.3v2.6c0 1.1-.9 2-2 2C10.6 18.5 5.5 13.4 5.5 5.5c0-1.1.9-2 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V6.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="m12 3 8 18-8-4.5L4 21 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8L12 3.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-shieldcheck" viewBox="0 0 24 24"><path d="M12 3 4.5 5.5v5.2c0 4.6 3.1 8.4 7.5 9.8 4.4-1.4 7.5-5.2 7.5-9.8V5.5L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v4h4M9 12h6M9 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.3 4 9.9C4 7.2 6.1 5 8.8 5c1.6 0 3 .8 3.2 2 .2-1.2 1.6-2 3.2-2C17.9 5 20 7.2 20 9.9c0 5.4-8 10.6-8 10.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5S6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3.5 12 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 16.8v.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8 13 5.5c.7.2 1.3.4 1.9.8l2.6-1.1 1.9 1.9-1.1 2.6c.4.6.6 1.2.8 1.9l2.7 1-.0 2.7-2.7 1c-.2.7-.4 1.3-.8 1.9l1.1 2.6-1.9 1.9-2.6-1.1c-.6.4-1.2.6-1.9.8l-1 2.7h-2l-1-2.7a7 7 0 0 1-1.9-.8l-2.6 1.1-1.9-1.9 1.1-2.6a7 7 0 0 1-.8-1.9l-2.7-1v-2l2.7-1c.2-.7.4-1.3.8-1.9L4.6 7.1l1.9-1.9 2.6 1.1c.6-.4 1.2-.6 1.9-.8l1-2.7h1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="5.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.4 10.7 6.8-4M8.4 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="2"/><path d="M15.5 14.5h2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 3 5 13.5h5.5L11 21l8-10.5h-5.5L13 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5m11-10-6 18-5-8m11-10L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6L10 3.8h4L15.9 6h1.6A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 12h2.5l1.5-3.5 2.5 7 1.5-3.5h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cardiac" viewBox="0 0 24 24"><path d="M12 20.5S4 15.3 4 9.9C4 7.2 6.1 5 8.8 5c1.6 0 3 .8 3.2 2 .2-1.2 1.6-2 3.2-2C17.9 5 20 7.2 20 9.9c0 5.4-8 10.6-8 10.6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 11.5h2l1.2-2.5 1.8 4.5 1.2-2h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stroller" viewBox="0 0 24 24"><path d="M13 4a7 7 0 0 1 7 7h-7V4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 5h2l3 9h9l2-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="18.5" r="1.9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="18.5" r="1.9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-o2" viewBox="0 0 24 24"><rect x="8.5" y="6.5" width="7" height="14" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 6.5V4h3v2.5M12 4V2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.5 11h3M10.5 14h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3.5 5v14M3.5 15.5h17V19M3.5 11.5h9.5a4 4 0 0 1 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="9" r="1.7" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-van" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H14v9.5H3V7.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 9h3.6l2.9 3.4v3.1H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="17.5" r="1.9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="17.5" r="1.9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 8.5 20.5 12 17 15.5M20.5 12H10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+
+  <!-- ====================== SIDE PANEL (demo helper, outside the phone) ====================== -->
+  <aside class="stage-panel">
+    <div class="brand-row">
+      <div class="brand-mark"><svg><use href="#i-siren"/></svg></div>
+      <div>
+        <div class="brand-name">Rapid<span>ResQ</span></div>
+        <div class="brand-sub">Interactive Prototype</div>
+      </div>
+    </div>
+    <p class="panel-copy">One platform for every emergency. Citizens request help in seconds; verified responders answer in real time.</p>
+    <div class="panel-label">Jump to flow</div>
+    <button class="panel-link" data-jump="splash"><svg><use href="#i-zap"/></svg>Splash &amp; Onboarding</button>
+    <button class="panel-link" data-jump="home"><svg><use href="#i-home"/></svg>Citizen Home</button>
+    <button class="panel-link" data-jump="track"><svg><use href="#i-nav"/></svg>Live Tracking</button>
+    <button class="panel-link" data-jump="pregister"><svg><use href="#i-shieldcheck"/></svg>Provider Registration</button>
+    <button class="panel-link" data-jump="pdash"><svg><use href="#i-siren"/></svg>Provider Dashboard</button>
+    <div class="panel-foot">White · <span class="dot red"></span>Red · <span class="dot blue"></span>Blue design system</div>
+  </aside>
+
+  <!-- ====================== PHONE ====================== -->
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <span class="sb-right">
+        <svg viewBox="0 0 20 12" class="sb-signal"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg viewBox="0 0 24 12" class="sb-batt"><rect x="0" y="1" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="3" width="13" height="6" rx="1.6"/><rect x="21.5" y="4" width="2" height="4" rx="1"/></svg>
+      </span>
+    </div>
+
+    <main id="app">
+
+      <!-- ============ SPLASH ============ -->
+      <section class="screen" id="scr-splash">
+        <div class="splash">
+          <div class="splash-logo">
+            <span class="splash-ring r1"></span><span class="splash-ring r2"></span>
+            <div class="splash-badge"><svg><use href="#i-siren"/></svg></div>
+          </div>
+          <h1 class="splash-word">Rapid<span>ResQ</span></h1>
+          <p class="splash-tag">Help is one tap away</p>
+          <div class="splash-loader"><span></span></div>
+        </div>
+      </section>
+
+      <!-- ============ ONBOARDING ============ -->
+      <section class="screen" id="scr-onboard">
+        <button class="ob-skip" data-go="role">Skip</button>
+        <div class="ob-track" id="obTrack">
+          <div class="ob-slide">
+            <div class="ob-art blue">
+              <span class="ob-blob"></span>
+              <div class="ob-glyph"><svg><use href="#i-siren"/></svg></div>
+              <div class="ob-chip c1"><svg><use href="#i-medical"/></svg></div>
+              <div class="ob-chip c2"><svg><use href="#i-fire"/></svg></div>
+              <div class="ob-chip c3"><svg><use href="#i-police"/></svg></div>
+            </div>
+            <h2>Every emergency.<br>One platform.</h2>
+            <p>Ambulance, fire, police, rescue or roadside — request any emergency service from a single app.</p>
+          </div>
+          <div class="ob-slide">
+            <div class="ob-art red">
+              <span class="ob-blob"></span>
+              <div class="ob-glyph"><svg><use href="#i-pin"/></svg></div>
+              <div class="ob-chip c1"><svg><use href="#i-nav"/></svg></div>
+              <div class="ob-chip c2"><svg><use href="#i-clock"/></svg></div>
+              <div class="ob-chip c3"><svg><use href="#i-phone"/></svg></div>
+            </div>
+            <h2>Track help in<br>real time.</h2>
+            <p>Watch verified responders race to your exact location with live ETA, route and direct contact.</p>
+          </div>
+          <div class="ob-slide">
+            <div class="ob-art blue">
+              <span class="ob-blob"></span>
+              <div class="ob-glyph"><svg><use href="#i-shieldcheck"/></svg></div>
+              <div class="ob-chip c1"><svg><use href="#i-star"/></svg></div>
+              <div class="ob-chip c2"><svg><use href="#i-doc"/></svg></div>
+              <div class="ob-chip c3"><svg><use href="#i-check"/></svg></div>
+            </div>
+            <h2>Verified responders<br>you can trust.</h2>
+            <p>Every provider is licence-checked and background-verified before they can answer a single call.</p>
+          </div>
+        </div>
+        <div class="ob-foot">
+          <div class="ob-dots" id="obDots"><span class="on"></span><span></span><span></span></div>
+          <button class="btn btn-blue" id="obNext">Next <svg><use href="#i-next"/></svg></button>
+        </div>
+      </section>
+
+      <!-- ============ ROLE SELECT ============ -->
+      <section class="screen" id="scr-role">
+        <div class="role-wrap">
+          <div class="mini-logo"><svg><use href="#i-siren"/></svg></div>
+          <h2 class="role-title">How will you use<br>RapidResQ?</h2>
+          <p class="role-sub">You can switch roles anytime in settings.</p>
+          <button class="role-card" data-role="citizen">
+            <div class="role-ic red"><svg><use href="#i-user"/></svg></div>
+            <div class="role-tx"><b>I need help</b><span>Request emergency services as a citizen</span></div>
+            <svg class="role-arr"><use href="#i-next"/></svg>
+          </button>
+          <button class="role-card" data-role="provider">
+            <div class="role-ic blue"><svg><use href="#i-siren"/></svg></div>
+            <div class="role-tx"><b>I respond to emergencies</b><span>Register as a verified service provider</span></div>
+            <svg class="role-arr"><use href="#i-next"/></svg>
+          </button>
+          <p class="role-note"><svg><use href="#i-shieldcheck"/></svg> Trusted by 120+ cities &amp; 4,800 responder units</p>
+        </div>
+      </section>
+
+      <!-- ============ AUTH ============ -->
+      <section class="screen" id="scr-auth">
+        <header class="appbar plain">
+          <button class="icon-btn" data-go="role"><svg><use href="#i-back"/></svg></button>
+        </header>
+        <div class="auth-wrap">
+          <h2>Welcome back 👋</h2>
+          <p class="auth-sub">Sign in to keep your emergency profile ready.</p>
+          <label class="field">
+            <span>Phone number</span>
+            <div class="field-box"><svg><use href="#i-phone"/></svg><input type="tel" value="+1 415 555 0134" /></div>
+          </label>
+          <label class="field">
+            <span>Full name</span>
+            <div class="field-box"><svg><use href="#i-user"/></svg><input type="text" value="Aarav Mehta" /></div>
+          </label>
+          <button class="btn btn-red btn-full" id="authGo">Continue securely</button>
+          <div class="auth-or"><span>or continue with</span></div>
+          <div class="auth-socials">
+            <button class="social-btn"><b>G</b> Google</button>
+            <button class="social-btn"><b></b> Apple</button>
+          </div>
+          <p class="auth-legal">By continuing you agree to our <a>Terms</a> &amp; <a>Privacy Policy</a>. Your location is only shared during an active emergency.</p>
+        </div>
+      </section>
+
+      <!-- ============ CITIZEN HOME ============ -->
+      <section class="screen has-nav" id="scr-home">
+        <div class="scroll">
+          <header class="home-top">
+            <div class="avatar">AM</div>
+            <div class="home-loc">
+              <span>Your location</span>
+              <b><svg><use href="#i-pin"/></svg> 221 Harbor Ave, Bayview <svg class="chev"><use href="#i-next"/></svg></b>
+            </div>
+            <button class="icon-btn ring" data-go="alerts"><svg><use href="#i-bell"/></svg><i class="badge-dot"></i></button>
+          </header>
+
+          <div class="sos-zone">
+            <p class="sos-hint">Emergency? <b>Press &amp; hold</b></p>
+            <button class="sos-btn" id="sosBtn" aria-label="Hold for SOS">
+              <svg class="sos-progress" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" /></svg>
+              <span class="sos-pulse p1"></span><span class="sos-pulse p2"></span>
+              <span class="sos-core">
+                <svg><use href="#i-siren"/></svg>
+                <b>SOS</b>
+              </span>
+            </button>
+            <p class="sos-sub">Alerts the nearest police &amp; medical units<br>with your live location</p>
+          </div>
+
+          <div class="sec-head"><h3>Emergency services</h3><span class="sec-link">All nearby</span></div>
+          <div class="svc-grid" id="svcGrid"><!-- injected --></div>
+
+          <div class="sec-head"><h3>Be prepared</h3></div>
+          <div class="tips-row">
+            <div class="tip-card blue">
+              <svg><use href="#i-heart"/></svg>
+              <b>Medical ID</b><span>2 min setup — helps paramedics act faster</span>
+            </div>
+            <div class="tip-card red">
+              <svg><use href="#i-user"/></svg>
+              <b>Trusted contacts</b><span>Auto-notify family during an SOS</span>
+            </div>
+          </div>
+          <div class="safe-banner">
+            <svg><use href="#i-shieldcheck"/></svg>
+            <div><b>Area status: Safe</b><span>3 responder units within 2 km of you</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REQUEST DETAILS ============ -->
+      <section class="screen" id="scr-request">
+        <div class="map-holder" id="reqMap"></div>
+        <header class="appbar overlay">
+          <button class="icon-btn card" data-back><svg><use href="#i-back"/></svg></button>
+          <div class="appbar-pill" id="reqPill"><svg><use href="#i-medical"/></svg><span>Ambulance</span></div>
+        </header>
+        <div class="sheet" id="reqSheet">
+          <div class="sheet-grip"></div>
+          <div class="loc-row">
+            <div class="loc-ic"><svg><use href="#i-pin"/></svg></div>
+            <div class="loc-tx"><span>Send help to</span><b>221 Harbor Ave, Bayview District</b></div>
+            <button class="chip-btn">Edit</button>
+          </div>
+          <div class="sev-label">How urgent is it?</div>
+          <div class="sev-row" id="sevRow">
+            <button class="sev on" data-sev="critical">Critical</button>
+            <button class="sev" data-sev="urgent">Urgent</button>
+            <button class="sev" data-sev="minor">Non-critical</button>
+          </div>
+          <label class="field" id="reqCategoryField">
+            <span>Responder category</span>
+            <div class="field-box"><svg><use href="#i-shieldcheck"/></svg><select id="reqCategory"></select></div>
+          </label>
+          <label class="field">
+            <span>What's happening? (optional)</span>
+            <div class="field-box"><svg><use href="#i-msg"/></svg><input type="text" placeholder="e.g. Chest pain, two people involved…" /></div>
+          </label>
+          <div class="req-meta" id="reqMeta">
+            <div><b>4</b><span>units nearby</span></div><i></i>
+            <div><b>~6 min</b><span>avg. arrival</span></div><i></i>
+            <div><b id="reqEstTop">—</b><span>est. total</span></div>
+          </div>
+          <!-- ===== Estimated Charges (dynamic · from js/pricing.js) ===== -->
+          <div class="est-card" id="estCard">
+            <div class="est-head"><svg><use href="#i-wallet"/></svg><span>Estimated Charges</span></div>
+            <div id="estLines"></div>
+            <div class="est-total"><b>Estimated Total</b><span id="estTotal">—</span></div>
+            <p class="est-note" id="estNote"></p>
+          </div>
+          <button class="btn btn-red btn-full btn-lg" id="reqSend"><svg><use href="#i-siren"/></svg> Confirm &amp; request</button>
+        </div>
+      </section>
+
+      <!-- ============ DISPATCH (searching) ============ -->
+      <section class="screen" id="scr-dispatch">
+        <div class="dispatch">
+          <div class="radar">
+            <span class="radar-ring q1"></span><span class="radar-ring q2"></span><span class="radar-ring q3"></span>
+            <span class="radar-sweep"></span>
+            <div class="radar-core" id="dispatchIcon"><svg><use href="#i-medical"/></svg></div>
+            <span class="radar-dot d1"></span><span class="radar-dot d2"></span><span class="radar-dot d3"></span>
+          </div>
+          <h2 id="dispatchTitle">Contacting nearest units…</h2>
+          <p id="dispatchSub">Broadcasting your live location to 4 verified ambulance units in Bayview.</p>
+          <div class="dispatch-steps">
+            <div class="dstep done" id="ds1"><svg><use href="#i-check"/></svg> Request received</div>
+            <div class="dstep active" id="ds2"><span class="mini-spin"></span> Notifying responders</div>
+            <div class="dstep" id="ds3"><svg><use href="#i-check"/></svg> Responder confirmed</div>
+          </div>
+          <button class="btn btn-ghost btn-full" id="dispatchCancel">Cancel request</button>
+        </div>
+      </section>
+
+      <!-- ============ LIVE TRACKING ============ -->
+      <section class="screen" id="scr-track">
+        <div class="map-holder" id="trackMap"></div>
+        <header class="appbar overlay">
+          <button class="icon-btn card" data-go="home" id="trackClose"><svg><use href="#i-x"/></svg></button>
+          <div class="eta-pill"><span>Arriving in</span><b id="etaBig">5:42</b></div>
+          <button class="icon-btn card"><svg><use href="#i-share"/></svg></button>
+        </header>
+        <div class="sheet" id="trackSheet">
+          <div class="sheet-grip"></div>
+          <div class="track-status" id="trackStatus">
+            <div class="tstep done"><i></i><span>Dispatched</span></div><b class="tbar done"></b>
+            <div class="tstep active"><i></i><span>En route</span></div><b class="tbar"></b>
+            <div class="tstep"><i></i><span>Arrived</span></div>
+          </div>
+          <div class="resp-card">
+            <div class="resp-ava" id="respAva">RS</div>
+            <div class="resp-tx">
+              <b id="respName">Dr. Rhea Sharma</b>
+              <span id="respUnit">City Medical · Unit AMB-042</span>
+              <span class="resp-stars"><svg><use href="#i-star"/></svg>4.9 · <em id="respVerified">Verified responder</em></span>
+            </div>
+            <div class="resp-actions">
+              <button class="round-btn blue" data-go="chat"><svg><use href="#i-msg"/></svg></button>
+              <button class="round-btn red"><svg><use href="#i-phone"/></svg></button>
+            </div>
+          </div>
+          <div class="track-foot">
+            <div class="track-meta"><svg><use href="#i-pin"/></svg><span id="trackDist">1.8 km away · via Marina Blvd</span></div>
+            <button class="chip-btn danger" id="trackCancel">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CHAT ============ -->
+      <section class="screen" id="scr-chat">
+        <header class="appbar">
+          <button class="icon-btn" data-back><svg><use href="#i-back"/></svg></button>
+          <div class="appbar-title">
+            <b id="chatName">Dr. Rhea Sharma</b>
+            <span class="online"><i></i> En route · 4 min</span>
+          </div>
+          <button class="icon-btn"><svg><use href="#i-phone"/></svg></button>
+        </header>
+        <div class="chat-body" id="chatBody">
+          <div class="chat-day">Today</div>
+          <div class="bubble them">Hi, this is Rhea from City Medical. I'm on my way to you now. 🚑</div>
+          <div class="bubble them">Is the patient conscious and breathing?</div>
+          <div class="bubble me">Yes, conscious but severe chest pain.</div>
+          <div class="bubble them">Okay. Help them sit upright, loosen tight clothing. Don't give food or water. I'm 4 minutes out.</div>
+        </div>
+        <div class="chat-input">
+          <button class="icon-btn"><svg><use href="#i-camera"/></svg></button>
+          <input type="text" id="chatField" placeholder="Message…" />
+          <button class="round-btn blue" id="chatSend"><svg><use href="#i-send"/></svg></button>
+        </div>
+      </section>
+
+      <!-- ============ ACTIVITY ============ -->
+      <section class="screen has-nav" id="scr-activity">
+        <header class="appbar plain"><h2 class="page-title">Activity</h2></header>
+        <div class="scroll pad" id="activityList"><!-- injected --></div>
+      </section>
+
+      <!-- ============ ALERTS ============ -->
+      <section class="screen" id="scr-alerts">
+        <header class="appbar">
+          <button class="icon-btn" data-back><svg><use href="#i-back"/></svg></button>
+          <div class="appbar-title"><b>Notifications</b></div>
+          <button class="chip-btn">Clear</button>
+        </header>
+        <div class="scroll pad" id="alertsList"><!-- injected --></div>
+      </section>
+
+      <!-- ============ PROFILE ============ -->
+      <section class="screen has-nav" id="scr-profile">
+        <div class="scroll">
+          <div class="prof-hero">
+            <div class="avatar xl">AM</div>
+            <b>Aarav Mehta</b>
+            <span>+1 415 555 0134 · Bayview</span>
+            <div class="prof-badges"><em class="pb blue"><svg><use href="#i-shieldcheck"/></svg>ID verified</em><em class="pb red"><svg><use href="#i-drop"/></svg>B+</em></div>
+          </div>
+          <div class="pad">
+            <div class="sec-head"><h3>Emergency readiness</h3></div>
+            <div class="list-card">
+              <button class="lrow"><i class="lic red"><svg><use href="#i-heart"/></svg></i><div><b>Medical ID</b><span>Blood B+ · Asthma · Penicillin allergy</span></div><svg class="larr"><use href="#i-next"/></svg></button>
+              <button class="lrow"><i class="lic blue"><svg><use href="#i-user"/></svg></i><div><b>Trusted contacts</b><span>Maa, Ishaan +1 more · auto-notified on SOS</span></div><svg class="larr"><use href="#i-next"/></svg></button>
+              <button class="lrow"><i class="lic red"><svg><use href="#i-pin"/></svg></i><div><b>Saved places</b><span>Home, Office, Gym</span></div><svg class="larr"><use href="#i-next"/></svg></button>
+            </div>
+            <div class="sec-head"><h3>Settings</h3></div>
+            <div class="list-card">
+              <button class="lrow" data-go="settings"><i class="lic grey"><svg><use href="#i-bell"/></svg></i><div><b>Alerts &amp; area warnings</b><span>On · within 5 km</span></div><svg class="larr"><use href="#i-next"/></svg></button>
+              <button class="lrow" data-go="settings"><i class="lic grey"><svg><use href="#i-gear"/></svg></i><div><b>App settings</b><span>Language, permissions, privacy</span></div><svg class="larr"><use href="#i-next"/></svg></button>
+              <button class="lrow" data-go="role"><i class="lic grey"><svg><use href="#i-logout"/></svg></i><div><b>Switch role / sign out</b><span>Prototype: back to role select</span></div><svg class="larr"><use href="#i-next"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ APP SETTINGS ============ -->
+      <section class="screen" id="scr-settings">
+        <header class="appbar">
+          <button class="icon-btn" data-back><svg><use href="#i-back"/></svg></button>
+          <div class="appbar-title"><b>App settings</b></div>
+        </header>
+        <div class="scroll pad">
+          <div class="sec-head"><h3>Notifications</h3></div>
+          <div class="list-card">
+            <div class="set-row"><i class="lic grey"><svg><use href="#i-bell"/></svg></i><div><b>Emergency alerts</b><span>Nearby incidents &amp; dispatches</span></div><button class="toggle on" data-set-toggle><i></i></button></div>
+            <div class="set-row"><i class="lic grey"><svg><use href="#i-alert"/></svg></i><div><b>Area warnings</b><span>Weather &amp; safety within 5 km</span></div><button class="toggle on" data-set-toggle><i></i></button></div>
+            <div class="set-row"><i class="lic grey"><svg><use href="#i-msg"/></svg></i><div><b>Chat &amp; updates</b><span>Messages from responders</span></div><button class="toggle" data-set-toggle><i></i></button></div>
+          </div>
+          <div class="sec-head"><h3>Privacy &amp; location</h3></div>
+          <div class="list-card">
+            <div class="set-row"><i class="lic grey"><svg><use href="#i-pin"/></svg></i><div><b>Share live location</b><span>Only while online / on a job</span></div><button class="toggle on" data-set-toggle><i></i></button></div>
+            <div class="set-row"><i class="lic grey"><svg><use href="#i-nav"/></svg></i><div><b>Background location</b><span>Stay dispatchable when app is closed</span></div><button class="toggle" data-set-toggle><i></i></button></div>
+          </div>
+          <div class="sec-head"><h3>Preferences</h3></div>
+          <div class="list-card">
+            <button class="lrow" id="setLang"><i class="lic grey"><svg><use href="#i-msg"/></svg></i><div><b>Language</b><span>English (US)</span></div><svg class="larr"><use href="#i-next"/></svg></button>
+            <div class="set-row"><i class="lic grey"><svg><use href="#i-gear"/></svg></i><div><b>Dark mode</b><span>Match system appearance</span></div><button class="toggle" data-set-toggle><i></i></button></div>
+            <button class="lrow" id="setPrivacy"><i class="lic grey"><svg><use href="#i-shieldcheck"/></svg></i><div><b>Privacy policy</b><span>How we handle your data</span></div><svg class="larr"><use href="#i-next"/></svg></button>
+          </div>
+          <div class="sec-head"><h3>Support</h3></div>
+          <div class="list-card">
+            <button class="lrow" id="setHelp"><i class="lic grey"><svg><use href="#i-phone"/></svg></i><div><b>Contact support</b><span>24×7 help from RapidResQ</span></div><svg class="larr"><use href="#i-next"/></svg></button>
+          </div>
+          <p class="set-version">RapidResQ · v1.0.0 (prototype)</p>
+        </div>
+      </section>
+
+      <!-- ============ PROVIDER REGISTRATION ============ -->
+      <section class="screen" id="scr-pregister">
+        <header class="appbar preg-bar">
+          <button class="icon-btn" id="pregBack"><svg><use href="#i-back"/></svg></button>
+          <div class="appbar-title">
+            <b>Become a responder</b>
+            <span class="preg-crumb" id="pregCrumb">Verified service provider</span>
+          </div>
+          <span class="step-count" id="pregCount">1/12</span>
+        </header>
+
+        <!-- segmented step progress rail -->
+        <div class="preg-rail" id="pregRail"><!-- injected --></div>
+        <div class="preg-meta">
+          <span class="preg-stage" id="pregStage">Choose your role</span>
+          <span class="preg-pct" id="pregPct">Step 1 of 12</span>
+        </div>
+
+        <div class="scroll pad preg-scroll" id="pregScroll">
+
+          <!-- STEP 1 · ROLE -->
+          <div class="preg-step" data-step="1">
+            <h2 class="preg-h">How will you serve?</h2>
+            <p class="preg-sub">Choose the role you're registering for. Every provider is verified before going live.</p>
+            <div class="role-grid" id="roleGrid"><!-- injected --></div>
+          </div>
+
+          <!-- STEP 2 · PERSONAL INFO -->
+          <div class="preg-step hide" data-step="2">
+            <h2 class="preg-h">Personal information</h2>
+            <p class="preg-sub">Your identity stays private — citizens only ever see your verified name and unit.</p>
+            <div class="avatar-upload" id="avatarUpload">
+              <div class="avatar-ring"><svg><use href="#i-camera"/></svg></div>
+              <div><b>Profile photo</b><span>Tap to upload a clear headshot</span></div>
+            </div>
+            <label class="field"><span>Full name</span><div class="field-box"><svg><use href="#i-user"/></svg><input placeholder="e.g. Aarav Mehta" value="Aarav Mehta" /></div></label>
+            <div class="field-row">
+              <label class="field"><span>Date of birth</span><div class="field-box"><svg><use href="#i-clock"/></svg><input type="date" value="1992-04-18" /></div></label>
+              <label class="field"><span>Gender</span><div class="field-box"><svg><use href="#i-user"/></svg><select id="genderSel"></select></div></label>
+            </div>
+            <label class="field">
+              <span>Mobile number</span>
+              <div class="field-box otp-box">
+                <svg><use href="#i-phone"/></svg>
+                <input type="tel" id="mobileInput" value="+91 98200 41134" />
+                <button class="otp-btn" id="otpBtn">Verify</button>
+              </div>
+            </label>
+            <div class="otp-panel hide" id="otpPanel">
+              <span class="otp-label">Enter the 6-digit code sent via SMS</span>
+              <div class="otp-inputs" id="otpInputs">
+                <input maxlength="1" inputmode="numeric" /><input maxlength="1" inputmode="numeric" /><input maxlength="1" inputmode="numeric" />
+                <input maxlength="1" inputmode="numeric" /><input maxlength="1" inputmode="numeric" /><input maxlength="1" inputmode="numeric" />
+              </div>
+              <span class="otp-resend">Didn't get it? <b>Resend in 0:24</b></span>
+            </div>
+            <label class="field"><span>Email address</span><div class="field-box"><svg><use href="#i-msg"/></svg><input type="email" placeholder="you@example.com" value="aarav.m@example.com" /></div></label>
+            <label class="field"><span>Residential address</span><div class="field-box"><svg><use href="#i-home"/></svg><input placeholder="House / street" value="221 Harbor Ave" /></div></label>
+            <div class="field-row">
+              <label class="field"><span>City</span><div class="field-box"><svg><use href="#i-pin"/></svg><input value="Bayview" /></div></label>
+              <label class="field"><span>State</span><div class="field-box"><svg><use href="#i-pin"/></svg><input value="Maharashtra" /></div></label>
+            </div>
+            <div class="field-row">
+              <label class="field"><span>PIN code</span><div class="field-box"><svg><use href="#i-pin"/></svg><input inputmode="numeric" value="400001" /></div></label>
+              <label class="field"><span>Emergency contact</span><div class="field-box"><svg><use href="#i-phone"/></svg><input type="tel" value="+91 98111 20034" /></div></label>
+            </div>
+          </div>
+
+          <!-- STEP 3 · IDENTITY -->
+          <div class="preg-step hide" data-step="3">
+            <h2 class="preg-h">Identity verification</h2>
+            <p class="preg-sub">Encrypted and reviewed by our trust &amp; safety team. Never shared with citizens.</p>
+            <div id="identityDocs"><!-- injected --></div>
+            <div class="trust-note"><svg><use href="#i-shieldcheck"/></svg> Bank-grade encryption · documents auto-deleted if you don't complete signup.</div>
+          </div>
+
+          <!-- STEP 4 · PROFESSIONAL -->
+          <div class="preg-step hide" data-step="4">
+            <h2 class="preg-h">Professional information</h2>
+            <p class="preg-sub">Your credentials help us match you to the right emergencies.</p>
+            <label class="field"><span>Organization name</span><div class="field-box"><svg><use href="#i-siren"/></svg><input placeholder="Organization / employer" value="City Medical Response" /></div></label>
+            <div class="field-row">
+              <label class="field"><span>Designation</span><div class="field-box"><svg><use href="#i-user"/></svg><input value="Senior Paramedic" /></div></label>
+              <label class="field"><span>Experience (yrs)</span><div class="field-box"><svg><use href="#i-clock"/></svg><input inputmode="numeric" value="7" /></div></label>
+            </div>
+            <label class="field"><span>Employee ID <em class="opt">Optional</em></span><div class="field-box"><svg><use href="#i-doc"/></svg><input placeholder="Internal ID" value="CMR-4471" /></div></label>
+            <div class="preg-divider">Certificates</div>
+            <div id="proDocs"><!-- injected --></div>
+          </div>
+
+          <!-- STEP 5 · SERVICE CATEGORY -->
+          <div class="preg-step hide" data-step="5">
+            <h2 class="preg-h">Service categories</h2>
+            <p class="preg-sub">Select every service you can respond to. Choose one or more.</p>
+            <div id="serviceCats"><!-- injected --></div>
+          </div>
+
+          <!-- STEP 6 · VEHICLE -->
+          <div class="preg-step hide" data-step="6">
+            <div class="skip-banner" id="vehicleSkip">
+              <div><b>Vehicle details</b><span>Skip this step if you don't operate a vehicle.</span></div>
+              <button class="skip-toggle" id="vehSkipBtn">Not applicable</button>
+            </div>
+            <div id="vehicleBody">
+              <label class="field"><span>Vehicle type</span><div class="field-box"><svg><use href="#i-car"/></svg><select id="vehTypeSel"></select></div></label>
+              <label class="field"><span>Registration number</span><div class="field-box"><svg><use href="#i-doc"/></svg><input value="MH 01 AE 4421" /></div></label>
+              <div class="field-row">
+                <label class="field"><span>Manufacturing year</span><div class="field-box"><svg><use href="#i-clock"/></svg><input inputmode="numeric" value="2022" /></div></label>
+                <label class="field"><span>Capacity</span><div class="field-box"><svg><use href="#i-user"/></svg><input value="2 + stretcher" /></div></label>
+              </div>
+              <div class="gps-row">
+                <div><b>GPS installed?</b><span>Required for live navigation</span></div>
+                <div class="seg-toggle" id="gpsToggle">
+                  <button class="on" data-val="yes">Yes</button>
+                  <button data-val="no">No</button>
+                </div>
+              </div>
+              <div class="preg-divider">Vehicle documents</div>
+              <div id="vehicleDocs"><!-- injected --></div>
+            </div>
+          </div>
+
+          <!-- STEP 7 · EQUIPMENT -->
+          <div class="preg-step hide" data-step="7">
+            <h2 class="preg-h">Equipment details</h2>
+            <p class="preg-sub">Tell citizens what you carry. Select all available equipment.</p>
+            <div id="equipGroups"><!-- injected --></div>
+          </div>
+
+          <!-- STEP 8 · PHOTOS -->
+          <div class="preg-step hide" data-step="8">
+            <h2 class="preg-h">Upload photos</h2>
+            <p class="preg-sub">Clear photos build citizen trust and speed up verification.</p>
+            <div class="photo-grid" id="photoGrid"><!-- injected --></div>
+          </div>
+
+          <!-- STEP 9 · PERMISSIONS -->
+          <div class="preg-step hide" data-step="9">
+            <h2 class="preg-h">Location &amp; permissions</h2>
+            <p class="preg-sub">Grant access so we can dispatch you the moment an emergency is nearby.</p>
+            <div id="permsList"><!-- injected --></div>
+            <div class="trust-note"><svg><use href="#i-pin"/></svg> Your location is shared only while you're online and on an active job.</div>
+          </div>
+
+          <!-- STEP 10 · AVAILABILITY -->
+          <div class="preg-step hide" data-step="10">
+            <h2 class="preg-h">Availability</h2>
+            <p class="preg-sub">Set when and how far you're willing to respond.</p>
+            <div class="avail-card">
+              <div class="avail-row">
+                <div><b id="availStatusT">Online status</b><span>Start available for dispatch</span></div>
+                <button class="toggle on" id="availToggle"><i></i></button>
+              </div>
+            </div>
+            <span class="field-label">Available days</span>
+            <div class="day-row" id="dayRow"><!-- injected --></div>
+            <div class="field-row">
+              <label class="field"><span>Start time</span><div class="field-box"><svg><use href="#i-clock"/></svg><input type="time" value="08:00" /></div></label>
+              <label class="field"><span>End time</span><div class="field-box"><svg><use href="#i-clock"/></svg><input type="time" value="20:00" /></div></label>
+            </div>
+            <div class="slider-block">
+              <div class="slider-head"><span class="field-label">Maximum service radius</span><b id="radiusVal">25 km</b></div>
+              <input type="range" class="radius-range" id="radiusRange" min="5" max="100" value="25" />
+              <div class="slider-scale"><span>5 km</span><span>100 km</span></div>
+            </div>
+            <div class="avail-card">
+              <div class="avail-row">
+                <div><b>Night shift availability</b><span>Accept dispatches after 10 PM</span></div>
+                <button class="toggle" id="nightToggle"><i></i></button>
+              </div>
+              <div class="avail-row">
+                <div><b>24×7 availability</b><span>Always on, any hour</span></div>
+                <button class="toggle" id="allDayToggle"><i></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 11 · PAYMENT -->
+          <div class="preg-step hide" data-step="11">
+            <h2 class="preg-h">Payment details</h2>
+            <p class="preg-sub"><em class="opt">Optional</em> Add payout details if your service is compensated.</p>
+            <label class="field"><span>UPI ID</span><div class="field-box"><svg><use href="#i-wallet"/></svg><input placeholder="name@bank" value="aarav@okaxis" /></div></label>
+            <div class="preg-divider">Bank account</div>
+            <label class="field"><span>Account holder name</span><div class="field-box"><svg><use href="#i-user"/></svg><input value="Aarav Mehta" /></div></label>
+            <label class="field"><span>Account number</span><div class="field-box"><svg><use href="#i-doc"/></svg><input inputmode="numeric" placeholder="Account number" /></div></label>
+            <label class="field"><span>IFSC code</span><div class="field-box"><svg><use href="#i-doc"/></svg><input placeholder="ABCD0123456" /></div></label>
+            <div class="trust-note"><svg><use href="#i-shieldcheck"/></svg> Payout details are tokenised — RapidResQ never stores raw bank numbers.</div>
+          </div>
+
+          <!-- STEP 12 · TERMS -->
+          <div class="preg-step hide" data-step="12">
+            <h2 class="preg-h">Terms &amp; verification</h2>
+            <p class="preg-sub">Review and confirm to submit your application.</p>
+            <div class="review-card" id="reviewCard"><!-- injected --></div>
+            <div id="termsList"><!-- injected --></div>
+          </div>
+
+          <button class="btn btn-blue btn-full btn-lg" id="pregNext">Continue</button>
+        </div>
+      </section>
+
+      <!-- ============ VERIFICATION PENDING ============ -->
+      <section class="screen" id="scr-ppending">
+        <div class="scroll pad">
+          <div class="pending">
+            <div class="pending-art">
+              <span class="pending-ring"></span>
+              <svg><use href="#i-shieldcheck"/></svg>
+            </div>
+            <h2>Application Submitted Successfully</h2>
+            <span class="pending-status"><span class="mini-spin"></span> Verification Pending</span>
+            <p>Your documents will be reviewed by the RapidResQ verification team. Once approved, your account will become active.</p>
+            <div class="pending-track">
+              <div class="dstep done"><svg><use href="#i-check"/></svg> Documents received</div>
+              <div class="dstep active"><span class="mini-spin"></span> Verification in progress</div>
+              <div class="dstep"><svg><use href="#i-check"/></svg> Account activated</div>
+            </div>
+          </div>
+          <div class="caps-head">
+            <b>Once verified, your dashboard unlocks</b>
+            <span>Everything you need to respond, all in one place.</span>
+          </div>
+          <div class="caps-grid" id="capsGrid"><!-- injected --></div>
+          <button class="btn btn-blue btn-full btn-lg" id="pendingSkip"><svg><use href="#i-siren"/></svg> Preview dashboard (demo)</button>
+          <button class="btn btn-ghost btn-full" data-go="role">Back to start</button>
+        </div>
+      </section>
+
+      <!-- ============ PROVIDER DASHBOARD ============ -->
+      <section class="screen has-nav provider" id="scr-pdash">
+        <div class="scroll">
+          <header class="home-top">
+            <div class="avatar blue">CM</div>
+            <div class="home-loc">
+              <span>City Medical Response</span>
+              <b>Unit AMB-042 · Bayview <em class="vtag"><svg><use href="#i-shieldcheck"/></svg>Verified</em></b>
+            </div>
+            <button class="icon-btn ring" data-go="alerts"><svg><use href="#i-bell"/></svg></button>
+          </header>
+          <div class="online-card" id="onlineCard">
+            <div class="online-tx">
+              <b id="onlineTitle">You're offline</b>
+              <span id="onlineSub">Go online to receive emergency dispatches</span>
+            </div>
+            <button class="toggle" id="onlineToggle" aria-label="Toggle online"><i></i></button>
+          </div>
+          <div class="stat-row">
+            <div class="stat-card"><b>7</b><span>responses<br>today</span></div>
+            <div class="stat-card"><b>4.9<svg class="ss"><use href="#i-star"/></svg></b><span>citizen<br>rating</span></div>
+            <div class="stat-card"><b>3:50</b><span>avg response<br>time</span></div>
+          </div>
+          <div class="sec-head pad-x"><h3>Live in your area</h3><span class="sec-link">Bayview</span></div>
+          <div class="mini-map" id="pdashMap"></div>
+          <div class="sec-head pad-x"><h3>Recent dispatches</h3></div>
+          <div class="pad-x" id="pdashRecent"><!-- injected --></div>
+        </div>
+        <!-- incoming request modal -->
+        <div class="incoming hide" id="incoming">
+          <div class="incoming-card">
+            <div class="inc-top">
+              <span class="inc-tag"><svg><use href="#i-siren"/></svg> INCOMING · CRITICAL</span>
+              <span class="inc-timer" id="incTimer">15</span>
+            </div>
+            <h3>Medical emergency</h3>
+            <p class="inc-loc"><svg><use href="#i-pin"/></svg> 221 Harbor Ave, Bayview · <b>1.8 km</b></p>
+            <p class="inc-note">"Chest pain, patient conscious" · Aarav M. · B+ · Asthma</p>
+            <div class="inc-actions">
+              <button class="btn btn-ghost" id="incDecline">Decline</button>
+              <button class="btn btn-red" id="incAccept"><svg><use href="#i-check"/></svg> Accept dispatch</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROVIDER ACTIVE JOB ============ -->
+      <section class="screen provider" id="scr-pjob">
+        <div class="map-holder" id="pjobMap"></div>
+        <header class="appbar overlay">
+          <button class="icon-btn card" data-go="pdash"><svg><use href="#i-back"/></svg></button>
+          <div class="appbar-pill red"><svg><use href="#i-siren"/></svg><span>Active dispatch</span></div>
+          <button class="icon-btn card"><svg><use href="#i-nav"/></svg></button>
+        </header>
+        <div class="sheet">
+          <div class="sheet-grip"></div>
+          <div class="resp-card">
+            <div class="resp-ava red">AM</div>
+            <div class="resp-tx">
+              <b>Aarav Mehta</b>
+              <span>Medical · Critical · 221 Harbor Ave</span>
+              <span class="resp-stars"><em>B+ · Asthma · Penicillin allergy</em></span>
+            </div>
+            <div class="resp-actions">
+              <button class="round-btn blue" data-go="chat"><svg><use href="#i-msg"/></svg></button>
+              <button class="round-btn red"><svg><use href="#i-phone"/></svg></button>
+            </div>
+          </div>
+          <button class="btn btn-blue btn-full btn-lg" id="pjobAction"><svg><use href="#i-nav"/></svg> Start navigation</button>
+          <button class="btn btn-ghost btn-full" id="pjobComplete">Mark as arrived</button>
+        </div>
+      </section>
+
+      <!-- ============ RATE / COMPLETE ============ -->
+      <section class="screen" id="scr-rate">
+        <div class="rate-wrap">
+          <div class="rate-art"><svg><use href="#i-check"/></svg></div>
+          <h2>Help arrived safely</h2>
+          <p>Dr. Rhea Sharma · City Medical reached you in <b>5 min 12 s</b>. We hope everything is okay. 💙</p>
+          <div class="stars" id="rateStars">
+            <svg data-v="1"><use href="#i-star"/></svg><svg data-v="2"><use href="#i-star"/></svg><svg data-v="3"><use href="#i-star"/></svg><svg data-v="4"><use href="#i-star"/></svg><svg data-v="5"><use href="#i-star"/></svg>
+          </div>
+          <label class="field"><span>Add a note (optional)</span><div class="field-box"><svg><use href="#i-msg"/></svg><input placeholder="They were incredibly fast…" /></div></label>
+          <button class="btn btn-red btn-full btn-lg" data-go="home">Done</button>
+        </div>
+      </section>
+
+      <!-- ============ BOTTOM NAV (citizen) ============ -->
+      <nav class="bottomnav" id="navCitizen">
+        <button class="nav-it on" data-nav="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
+        <button class="nav-it" data-nav="activity"><svg><use href="#i-clock"/></svg><span>Activity</span></button>
+        <button class="nav-sos" data-nav="home" id="navSos"><svg><use href="#i-siren"/></svg></button>
+        <button class="nav-it" data-nav="alerts"><svg><use href="#i-bell"/></svg><span>Alerts</span></button>
+        <button class="nav-it" data-nav="profile"><svg><use href="#i-user"/></svg><span>Profile</span></button>
+      </nav>
+
+      <!-- ============ BOTTOM NAV (provider) ============ -->
+      <nav class="bottomnav" id="navProvider">
+        <button class="nav-it on" data-nav="pdash"><svg><use href="#i-home"/></svg><span>Dashboard</span></button>
+        <button class="nav-it" data-nav="activity"><svg><use href="#i-clock"/></svg><span>History</span></button>
+        <button class="nav-it" data-nav="alerts"><svg><use href="#i-bell"/></svg><span>Alerts</span></button>
+        <button class="nav-it" data-nav="profile"><svg><use href="#i-user"/></svg><span>Profile</span></button>
+      </nav>
+
+      <!-- ============ TOAST ============ -->
+      <div class="toast" id="toast"></div>
+
+    </main>
+    <div class="phone-homebar"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/pricing.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

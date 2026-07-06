@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(node --check js/pricing.js)",
+      "Bash(node --check js/app.js)",
+      "Bash(pwd && ls -la /Users/dev/workspace-bd09cca9 2>/dev/null | head -50)",
+      "Bash(mkdir -p uploads/invoices scripts)",
+      "Bash(touch uploads/invoices/.gitkeep)",
+      "Bash(node -e ' *)"
+    ]
+  }
+}
